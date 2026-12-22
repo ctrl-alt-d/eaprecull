@@ -146,8 +146,8 @@ namespace UI.ER.ViewModels.ViewModels
 
             this.ValidationRule(
                 x => x.MomentDeLactuacioTxt,
-                value => StringDateConverter.NullableDataCorrecte(value),
-                "Comprova el format de la data: dd.mm.aaaa");
+                value => StringDateConverter.DataCorrecte(value),
+                "Cal informar la data de l'actuació: dd.mm.aaaa");
 
             this.ValidationRule(
                 x => x.CursActuacioTxt,

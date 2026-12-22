@@ -357,14 +357,11 @@ await GetContext().Database.ExecuteSqlRawAsync($"VACUUM INTO '{literal}'", ct);
 > es canvia una entitat i no es genera migració, l'aplicació **arrenca sense dir res** i la
 > columna que falta peta en runtime, a la primera consulta que la toqui — tant en
 > instal·lacions noves com en existents.
->
-> A més, `.config/dotnet-tools.json` té **`dotnet-ef` fixat a `6.0.6`** amb el projecte en
-> EF Core 10: cal pujar-lo abans de poder generar cap migració.
 
 **Procediment per canviar l'esquema** (afegir una entitat, afegir o treure una propietat
 persistida, canviar una relació):
 
-1. Pujar `dotnet-ef` a una versió 10.x: `dotnet tool update dotnet-ef`.
+1. Instal·lar el `dotnet-ef` del manifest (10.x, com EF Core): `dotnet tool restore`.
 2. Generar una **migració nova**: `dotnet ef migrations add <NomDescriptiu> --project DataLayer --startup-project UI.ER.AvaloniaUI`.
 3. **No esmenar mai `inicial`.** Està aplicada a totes les instal·lacions existents: un canvi
    allà queda registrat com a ja fet i no arriba a ningú.
@@ -571,7 +568,7 @@ raonament, són a `UI.ER.AvaloniaUI/readme.md` §11.
 
 | # | Punt | Impacte |
 |---|---|---|
-| 1 | **Cap xarxa de seguretat per als canvis d'esquema**: `PendingModelChangesWarning` silenciat i `dotnet-ef` fixat a `6.0.6`. Procediment i evidència a §6; investigació tancada a [#85](https://github.com/ctrl-alt-d/eaprecull/issues/85) | Una entitat canviada sense migració no avisa: peta en runtime. Avui no hi ha *drift* i cap instal·lació està trencada |
+| 1 | **Cap xarxa de seguretat per als canvis d'esquema**: `PendingModelChangesWarning` silenciat. Procediment i evidència a §6; investigació tancada a [#85](https://github.com/ctrl-alt-d/eaprecull/issues/85) | Una entitat canviada sense migració no avisa: peta en runtime. Avui no hi ha *drift* i cap instal·lació està trencada |
 | 2 | **Els camps *cache* d'`Alumne`** es mantenen a mà als ganxos `Post*`, sense tests ni recàlcul; `DataDarreraActuacio` no s'escriu enlloc ([#86](https://github.com/ctrl-alt-d/eaprecull/issues/86)) | Una operació nova que toqui actuacions ha d'ajustar el comptador; no hi ha res que ho garanteixi |
 | 3 | **Els diàlegs d'edició usen l'scope del ViewModel pare**, no un de propi | Acumulació d'operacions dins de l'scope de la llista mentre és oberta |
 | 4 | **La paginació per defecte és de 2000 files** quan el `TParm` no és `IPaginated` | Límit implícit, no un error visible |

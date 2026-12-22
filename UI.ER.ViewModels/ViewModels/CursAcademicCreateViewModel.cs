@@ -1,5 +1,6 @@
 using System.Reactive;
 using ReactiveUI;
+using ReactiveUI.Validation.Extensions;
 using Dtoo = DTO.o.DTOs;
 using System.Threading.Tasks;
 using BusinessLayer.Abstract.Services;
@@ -22,7 +23,19 @@ namespace UI.ER.ViewModels.ViewModels
         {
             _serveis = serveis;
 
-            SubmitCommand = ReactiveCommand.CreateFromTask(CreateData);
+            SubmitCommand = ReactiveCommand.CreateFromTask(CreateData, this.IsValid());
+
+            SetValidations();
+        }
+
+        // Les mateixes regles que comprova el servei, avançades aquí perquè l'error es
+        // pinti al camp mentre s'escriu i no en una llista després de desar.
+        private void SetValidations()
+        {
+            this.ValidationRule(
+                x => x.AnyInici,
+                value => value >= 1980,
+                "L'any d'inici ha de ser 1980 o posterior (ex: 2030)");
         }
 
         public double _AnyInici;

@@ -9,19 +9,25 @@
              x:Class="UI.ER.AvaloniaUI.Controls.LookupInput"
              x:CompileBindings="True">
     
+    <!--
+      Tot ancorat a dalt: quan es pinta un error, el missatge allarga el camp cap avall
+      i els botons s'han de quedar a l'alçada del text, no baixar amb ell.
+    -->
     <Grid ColumnDefinitions="*,Auto,Auto">
-        <TextBox Grid.Column="0"
+        <TextBox x:Name="LookupTextBox"
+                 Grid.Column="0"
                  Text="{Binding Text, RelativeSource={RelativeSource AncestorType=controls:LookupInput}}"
                  UseFloatingWatermark="True"
                  Classes="Filled"
                  IsReadOnly="True"
                  Focusable="False"
                  wpf:TextFieldAssist.Label="{Binding Label, RelativeSource={RelativeSource AncestorType=controls:LookupInput}}"
+                 VerticalAlignment="Top"
                  Margin="0"/>
         
         <Button Grid.Column="1"
-                VerticalAlignment="Bottom"
-                Margin="4,0,0,8"
+                VerticalAlignment="Top"
+                Margin="4,12,0,0"
                 Classes="Flat"
                 Padding="8"
                 ToolTip.Tip="Obrir pantalla de selecció"
@@ -30,8 +36,8 @@
         </Button>
         
         <Button Grid.Column="2"
-                VerticalAlignment="Bottom"
-                Margin="0,0,0,8"
+                VerticalAlignment="Top"
+                Margin="0,12,0,0"
                 Classes="Flat"
                 Padding="8"
                 ToolTip.Tip="Esborrar selecció"

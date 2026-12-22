@@ -19,11 +19,14 @@ namespace UI.ER.AvaloniaUI.Controls
         private Button? _clearButton;
         private DateTime? _dateOnOpen;
 
+        private readonly ErrorDeValidacio _errorDeValidacio;
+
         public static readonly StyledProperty<string> LabelProperty =
             AvaloniaProperty.Register<DateInput, string>(nameof(Label), "Data");
 
         public static readonly StyledProperty<string> DateTextProperty =
-            AvaloniaProperty.Register<DateInput, string>(nameof(DateText), string.Empty, defaultBindingMode: BindingMode.TwoWay);
+            AvaloniaProperty.Register<DateInput, string>(nameof(DateText), string.Empty,
+                defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
 
         public string Label
         {
@@ -40,11 +43,19 @@ namespace UI.ER.AvaloniaUI.Controls
         public DateInput()
         {
             InitializeComponent();
+            _errorDeValidacio = new ErrorDeValidacio(DateTextBox);
         }
 
-        protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+        /// <summary>
+        /// L'error de validació del ViewModel arriba al binding de <see cref="DateText"/>,
+        /// que és d'aquest control i no del <c>TextBox</c> de dins. Si no es reenvia, la
+        /// regla trencada desactiva el botó de desar i ningú no veu per què.
+        /// </summary>
+        protected override void UpdateDataValidation(
+            AvaloniaProperty property, BindingValueType state, Exception? error)
         {
-            base.OnApplyTemplate(e);
+            if (property == DateTextProperty)
+                _errorDeValidacio.Mostra(error);
         }
 
         protected override void OnLoaded(RoutedEventArgs e)

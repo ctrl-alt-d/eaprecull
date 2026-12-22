@@ -5,7 +5,7 @@ de trencar. Per a l'arquitectura de la resta de la solució (entitats, DTOs, pro
 BusinessLayer, EF Core) i per a la guia pas a pas de com afegir un CRUD nou, veure
 [`../agents.md`](../agents.md).
 
-Stack: **Avalonia 11.3.11** · ReactiveUI.Avalonia · Material.Avalonia · Material.Icons.Avalonia ·
+Stack: **Avalonia 11.3.24** · ReactiveUI.Avalonia · Material.Avalonia · Material.Icons.Avalonia ·
 Microsoft.Extensions.DependencyInjection · Serilog.Sinks.File · .NET 10.
 
 ---
