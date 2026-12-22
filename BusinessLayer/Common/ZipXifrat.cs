@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using ICSharpCode.SharpZipLib.Zip;
@@ -104,6 +105,10 @@ namespace BusinessLayer.Common
             }
         }
 
+        // El text és en català: el punt de milers no ha de dependre de l'idioma del
+        // sistema on es fa la còpia.
+        private static readonly NumberFormatInfo Milers = new() { NumberGroupSeparator = "." };
+
         /// <summary>
         /// Text del <c>LLEGEIX-ME.txt</c> que va dins de cada còpia: sense les
         /// instruccions de restauració, una còpia de seguretat és mitja còpia.
@@ -115,7 +120,7 @@ namespace BusinessLayer.Common
                 .AppendLine()
                 .AppendLine($"Fitxer .......... {nomDelZip}")
                 .AppendLine($"Feta el ......... {quan:dd/MM/yyyy} a les {quan:HH:mm}")
-                .AppendLine($"Actuacions ...... {actuacions:N0}")
+                .AppendLine($"Actuacions ...... {actuacions.ToString("N0", Milers)}")
                 .AppendLine()
                 .AppendLine("QUÈ HI HA A DINS")
                 .AppendLine("----------------")

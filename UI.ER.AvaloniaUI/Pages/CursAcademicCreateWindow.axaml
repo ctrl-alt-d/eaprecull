@@ -17,7 +17,18 @@
                 >
 
         <TextBlock Classes="Body1"  Text="Introdueix l'any d'inici del curs (ex: 2030)"/>
-        <NumericUpDown Value="{Binding AnyInici}" Increment="1"/>
+        <NumericUpDown x:Name="AnyIniciInput" Value="{Binding AnyInici}" Increment="1"/>
+
+        <!-- El NumericUpDown del tema no pinta els seus errors de validació: es pinten aquí. -->
+        <ItemsControl Margin="0,4,0,0"
+                      ItemsSource="{Binding #AnyIniciInput.(DataValidationErrors.Errors)}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Classes="Error Caption" Text="{Binding}"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
 
         <ItemsControl Margin="10" ItemsSource="{Binding BrokenRules}">            
             <ItemsControl.ItemTemplate>

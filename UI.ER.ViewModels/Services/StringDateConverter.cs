@@ -25,6 +25,11 @@ namespace UI.ER.ViewModels.Services
             return (DateTime?)null;
         }
 
+        /// <summary>Una data obligatòria: en blanc no val.</summary>
+        public static bool DataCorrecte(string? value)
+            => !string.IsNullOrWhiteSpace(value) && NullableDataCorrecte(value);
+
+        /// <summary>Una data opcional: en blanc val, mal escrita no.</summary>
         public static bool NullableDataCorrecte(string? value)
         {
             if (string.IsNullOrWhiteSpace(value))

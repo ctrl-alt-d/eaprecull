@@ -221,8 +221,8 @@ public class Alumne : IEntityTypeConfiguration<DM.Alumne>
 > ⚠️ **Aplicar-les és automàtic; generar-les, no.** El warning
 > `PendingModelChangesWarning` està silenciat a `AppOptionsBuilderConf`: si canvies una
 > entitat i no generes migració, **l'aplicació arrenca sense dir res** i peta en runtime a
-> la primera consulta que toqui la columna que falta. A més, `.config/dotnet-tools.json`
-> té `dotnet-ef` fixat a `6.0.6` amb el projecte en EF Core 10: cal pujar-lo primer.
+> la primera consulta que toqui la columna que falta. L'eina `dotnet-ef` del manifest
+> (`.config/dotnet-tools.json`) va a la mateixa versió que EF Core: `dotnet tool restore`.
 >
 > El procediment complet i el perquè són a [`ARQUITECTURA.md` §6](ARQUITECTURA.md#6-persistència).
 
@@ -295,8 +295,8 @@ saltes**: el warning de canvis pendents d'EF està silenciat, o sigui que l'apli
 compilarà, arrencarà i només petarà quan una consulta toqui la taula que no existeix.
 
 ```bash
-# Cal un cop: el manifest té dotnet-ef fixat a 6.0.6 i el projecte va amb EF Core 10
-dotnet tool update dotnet-ef
+# Cal un cop per màquina: instal·la el dotnet-ef que fixa el manifest (10.x, com EF Core)
+dotnet tool restore
 
 dotnet ef migrations add AfegirNovaEntitat \
   --project DataLayer \
@@ -706,6 +706,36 @@ new RuleChecker<Models.Alumne, AlumneUpdateParms>(model, parm)
 .AddCheck(RuleEstaRepetit, "Ja existeix un altre amb aquests valors")
 ```
 
+### Validació al formulari: l'error es pinta al camp
+
+Les regles de dalt són del servei i arriben a l'usuari **després** de desar, a la llista
+`BrokenRules` del peu del formulari. Les que es poden comprovar sense base de dades —camp
+obligatori, format de data, número— es repeteixen al ViewModel amb `ReactiveUI.Validation`,
+perquè es pintin al camp mentre s'escriu:
+
+```csharp
+SubmitCommand = ReactiveCommand.CreateFromTask(CreateData, this.IsValid());
+
+this.ValidationRule(
+    x => x.Nom,
+    value => !string.IsNullOrWhiteSpace(value),
+    "Cal informar el nom");
+```
+
+`this.IsValid()` desactiva el botó de desar, o sigui que **una regla que no es veu deixa
+l'usuari davant d'un botó gris sense explicació**. Tres coses a saber:
+
+- Un `TextBox` lligat directament a la propietat validada pinta l'error tot sol.
+- `DateInput` i `LookupInput` són controls compostos: reben l'error al seu binding i el
+  reenvien al `TextBox` de dins amb `ErrorDeValidacio`. Un control compost nou ha de fer el
+  mateix (`enableDataValidation: true` + `UpdateDataValidation`).
+- Hi ha plantilles del tema que no pinten els seus errors (`NumericUpDown`): cal un
+  `ItemsControl` lligat a `(DataValidationErrors.Errors)`, com a `CursAcademicCreateWindow`.
+
+`ErrorsAlsCampsTest` obre cada `*CreateWindow` de debò (Avalonia headless) i fa vermell si
+hi ha una regla trencada que cap text de la finestra ensenya. Amb `CAPTURES=/una/carpeta`
+hi deixa a més un PNG de cada formulari.
+
 ### Gestió d'Errors
 
 Quan una regla falla, es llança `BrokenRuleException` que es captura i es retorna com a `OperationResult` amb `BrokenRules`:
@@ -907,30 +937,35 @@ public class AlumneSyncActiuByCentre : BLBatchOperation<EtiquetaDescripcio>, IAl
 ### UI
 | Paquet | Versió |
 |--------|--------|
-| Avalonia | 11.3.11 |
-| Avalonia.Desktop | 11.3.11 |
-| Avalonia.Diagnostics | 11.3.11 |
-| Material.Avalonia | 3.13.4 |
+| Avalonia | 11.3.24 |
+| Avalonia.Desktop | 11.3.24 |
+| Avalonia.Diagnostics | 11.3.24 |
+| Material.Avalonia | 3.14.0 |
 | Material.Icons.Avalonia | 2.4.1 |
 | ReactiveUI.Avalonia | 11.3.8 |
 | Serilog.Sinks.File | 7.0.0 |
 
 * Material Avalonia: https://github.com/AvaloniaCommunity/Material.Avalonia
 
+> **Sostre de versions.** Són les darreres que encara van amb Avalonia 11 i ReactiveUI 22.
+> `Material.Avalonia` ≥ 3.15, `Material.Icons.Avalonia` ≥ 2.4.3 i `ReactiveUI.Avalonia` ≥ 11.4
+> demanen Avalonia 12 o ReactiveUI 23 (que treu `RxApp`): pujar-les és una migració, no un
+> canvi de número.
+
 ### Dades
 | Paquet | Versió |
 |--------|--------|
-| Microsoft.EntityFrameworkCore | 10.0.2 |
-| Microsoft.EntityFrameworkCore.Sqlite | 10.0.2 |
-| Microsoft.EntityFrameworkCore.Design | 10.0.2 |
-| SQLitePCLRaw.bundle_e_sqlite3 | 3.0.2 |
+| Microsoft.EntityFrameworkCore | 10.0.16 |
+| Microsoft.EntityFrameworkCore.Sqlite | 10.0.16 |
+| Microsoft.EntityFrameworkCore.Design | 10.0.16 |
+| SQLitePCLRaw.bundle_e_sqlite3 | 3.0.5 |
 
 ### Negoci / Informes
 | Paquet | Versió |
 |--------|--------|
-| ClosedXML | 0.105.0 |
-| EPPlus | 8.4.2 |
-| SharpDocx | 2.6.0 |
+| ClosedXML | 0.105.1 |
+| EPPlus | 8.7.4 |
+| SharpDocx | 2.7.0 |
 
 ### Logging
 | Paquet | Versió |

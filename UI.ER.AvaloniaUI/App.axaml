@@ -208,6 +208,14 @@
                 <Setter Property="Margin" Value="0,0,0,16"/>
             </Style>
 
+            <!--
+              Dins d'una secció els camps comparteixen fila. Ancorats a dalt, el missatge
+              d'error d'un camp no estira ni desquadra el del costat.
+            -->
+            <Style Selector="Border.Seccio TextBox.Filled">
+                <Setter Property="VerticalAlignment" Value="Top"/>
+            </Style>
+
             <Style Selector="Border.Seccio.Ok">
                 <Setter Property="Background" Value="{DynamicResource SuccessContainerBrush}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
