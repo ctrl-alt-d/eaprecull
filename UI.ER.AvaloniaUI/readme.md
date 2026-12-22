@@ -2,8 +2,9 @@
 
 Aquest document descriu **com està construïda la capa de presentació** i quines regles no s'han
 de trencar. Per a l'arquitectura de la resta de la solució (entitats, DTOs, projeccions,
-BusinessLayer, EF Core) i per a la guia pas a pas de com afegir un CRUD nou, veure
-[`../agents.md`](../agents.md).
+BusinessLayer, EF Core) veure [`../ARQUITECTURA.md`](../ARQUITECTURA.md) i
+[`../agents.md`](../agents.md); la guia pas a pas per afegir un CRUD nou és a
+[`../.claude/skills/crud-complet/SKILL.md`](../.claude/skills/crud-complet/SKILL.md).
 
 Stack: **Avalonia 11.3.24** · ReactiveUI.Avalonia · Material.Avalonia · Material.Icons.Avalonia ·
 Microsoft.Extensions.DependencyInjection · Serilog.Sinks.File · .NET 10.

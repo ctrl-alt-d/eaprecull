@@ -99,7 +99,8 @@ git push origin :refs/tags/v2026-02-13-001
 ## Documentació
 
 * [`ARQUITECTURA.md`](ARQUITECTURA.md) — mapa global: capes, dependències, fluxos i invariants. **Punt d'entrada.**
-* [`agents.md`](agents.md) — recepta pas a pas per afegir una entitat o una operació de negoci.
+* [`agents.md`](agents.md) — paranys i regles que el codi no explica: migracions, serveis transversals, ports, validació al formulari.
+* [`.claude/skills/crud-complet/SKILL.md`](.claude/skills/crud-complet/SKILL.md) — recepta pas a pas per afegir una entitat amb el seu CRUD.
 * [`UI.ER.AvaloniaUI/readme.md`](UI.ER.AvaloniaUI/readme.md) — arquitectura de la capa de presentació.
 * [`Upgrade.md`](Upgrade.md) — registre de la migració .NET 6 → .NET 10.
 

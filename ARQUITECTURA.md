@@ -41,7 +41,8 @@ Aquest fitxer és el mapa; els altres són el terreny. Segons la tasca:
 | Document | Cobreix | Quan llegir-lo |
 |---|---|---|
 | **`ARQUITECTURA.md`** (aquest) | Visió global, capes, dependències, fluxos, invariants | Sempre primer |
-| **`agents.md`** | Recepta pas a pas per fer un CRUD complet, de l'entitat a la vista; validacions; accions post-escriptura | Abans d'afegir una entitat o una operació de negoci |
+| **`agents.md`** | El que el codi no explica tot sol: la migració, serveis transversals, ports cap a l'exterior, validació al formulari, sostre de versions | Abans d'afegir una entitat o una operació de negoci |
+| **`.claude/skills/crud-complet/SKILL.md`** | Recepta pas a pas, amb plantilles, per fer un CRUD complet, de l'entitat a la vista | Quan toqui crear una entitat nova |
 | **`UI.ER.AvaloniaUI/readme.md`** | Arquitectura de la presentació en detall: `IWindowFactory`, `IServiceFactory`, diàlegs, AXAML, paleta, tests d'UI, invariants i deutes | Abans de tocar qualsevol cosa d'UI |
 | **`README.md`** | Compilar, empaquetar i publicar versions (tags + GitHub Actions), FAQ d'usuari | Abans de fer un *release* |
 | **`Upgrade.md`** | Registre de la migració .NET 6 → .NET 10 i del patró MVVM resultant | Context històric; per entendre per què una cosa és com és |
@@ -529,7 +530,7 @@ Detall complet a `README.md`. Resum:
 | Vull… | Cal fer | Guia |
 |---|---|---|
 | **Una operació de negoci** | `IXxx` a `BusinessLayer.Abstract/Services/` + `Xxx` a `BusinessLayer/Services/`. Res més: el registre la troba pel nom, i si hereta d'una classe base d'escriptura, l'emissió al bus li ve de franc | `agents.md` §4 |
-| **Una entitat nova** | Entitat → Configuració EF → **migració nova** (§6) → DTO.i → DTO.o → Projecció → contractes → serveis → **enum `Entitat`** → ViewModels → vistes | `agents.md` §4 completa |
+| **Una entitat nova** | Entitat → Configuració EF → **migració nova** (§6) → DTO.i → DTO.o → Projecció → contractes → serveis → **enum `Entitat`** → ViewModels → vistes | `.claude/skills/crud-complet/SKILL.md` completa |
 | **Canviar una propietat persistida** | Tocar el model **i generar migració**. Res no avisa si te'n descuides: el warning d'EF està silenciat | §6 |
 | **Una finestra nova** | No s'ha de registrar (l'escaneig l'agafa), però ha de complir la convenció de noms o portar `[ViewModel(typeof(...))]`, i heretar de la classe base que li toqui | `UI.ER.AvaloniaUI/readme.md` §10 |
 | **Un filtre nou en una llista** | Propietat al `*SetViewModel` + camp al `*SearchParms` + clàusula a `GetModels()` del `BLSet`. Text lliure → `FuncionsSql.Conte()` | §4, §6 |
