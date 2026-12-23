@@ -15,8 +15,8 @@ l'usuari.
 
 | | |
 |---|---|
-| **Plataforma** | .NET 10 · Avalonia UI 11 · ReactiveUI |
-| **Persistència** | SQLite (EF Core 10), fitxer únic |
+| **Plataforma** | .NET 11 · Avalonia UI 11 · ReactiveUI |
+| **Persistència** | SQLite (EF Core 11), fitxer únic |
 | **Distribució** | *self-contained* per a win-x64, linux-x64, osx-arm64 i osx-x64 |
 | **Base de dades** | `<app>/Data/BaseDeDades.db` — en `DEBUG`, `~/Documents/EapRecullData/BaseDeDades.db` |
 | **Sortides generades** | `~/Documents/EapRecullData/Reports/` (Word i Excel) |
@@ -362,7 +362,7 @@ await GetContext().Database.ExecuteSqlRawAsync($"VACUUM INTO '{literal}'", ct);
 **Procediment per canviar l'esquema** (afegir una entitat, afegir o treure una propietat
 persistida, canviar una relació):
 
-1. Instal·lar el `dotnet-ef` del manifest (10.x, com EF Core): `dotnet tool restore`.
+1. Instal·lar el `dotnet-ef` del manifest (11.x, com EF Core): `dotnet tool restore`.
 2. Generar una **migració nova**: `dotnet ef migrations add <NomDescriptiu> --project DataLayer --startup-project UI.ER.AvaloniaUI`.
 3. **No esmenar mai `inicial`.** Està aplicada a totes les instal·lacions existents: un canvi
    allà queda registrat com a ja fet i no arriba a ningú.

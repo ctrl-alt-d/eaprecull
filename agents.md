@@ -40,7 +40,7 @@ saltes**: el warning de canvis pendents d'EF està silenciat, o sigui que l'apli
 compilarà, arrencarà i només petarà quan una consulta toqui la taula que no existeix.
 
 ```bash
-# Cal un cop per màquina: instal·la el dotnet-ef que fixa el manifest (10.x, com EF Core)
+# Cal un cop per màquina: instal·la el dotnet-ef que fixa el manifest (11.x, com EF Core)
 dotnet tool restore
 
 dotnet ef migrations add AfegirNovaEntitat \
