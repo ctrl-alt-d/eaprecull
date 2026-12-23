@@ -7,7 +7,7 @@ BusinessLayer, EF Core) veure [`../ARQUITECTURA.md`](../ARQUITECTURA.md) i
 [`../.claude/skills/crud-complet/SKILL.md`](../.claude/skills/crud-complet/SKILL.md).
 
 Stack: **Avalonia 11.3.24** · ReactiveUI.Avalonia · Material.Avalonia · Material.Icons.Avalonia ·
-Microsoft.Extensions.DependencyInjection · Serilog.Sinks.File · .NET 10.
+Microsoft.Extensions.DependencyInjection · Serilog.Sinks.File · .NET 11.
 
 ---
 

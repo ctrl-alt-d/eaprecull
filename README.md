@@ -73,7 +73,7 @@ una) i la puja.
 
 Què fa el workflow:
 
-1. Instal·la el .NET 10 SDK.
+1. Instal·la el .NET 11 SDK.
 2. Compila `UI.ER.AvaloniaUI` amb la configuració `ReleaseComplete`,
    *self-contained*, per a quatre plataformes: `linux-x64`, `win-x64`,
    `osx-arm64` i `osx-x64`.
